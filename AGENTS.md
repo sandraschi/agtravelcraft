@@ -10,3 +10,17 @@ This repository is part of the Sovereign Craft Suite (`D:\Dev\repos\mcp-central-
 5. **Hostile-on-Return Vienna Customs:** All returning minutes enter `QuarantinedRemotePeer` (`remote_peer` taint) and require explicit human CLI/GUI approval (`travel_decide_customs` is blocked over MCP).
 6. **Allowlisted Peer Ring:** Waystations reject passports from non-allowlisted origins.
 7. **Rust Edition 2024, Zero Unsafe, Zero Panic:** `#![forbid(unsafe_code)]`, `unwrap_used`/`expect_used`/`panic`/`todo`/`unimplemented` = `deny`, LF endings, zero em dashes.
+
+
+## Fleet rules: line endings and branches
+
+- Line endings are LF only (UTF-8, no BOM); only `.bat` and `.cmd` keep CRLF. The repo's
+  `.gitattributes` (`* text=auto eol=lf`) and `.editorconfig` enforce this; do not remove or
+  loosen them. If a tool wrote CRLF, convert your own files back to LF before committing, and
+  never commit a whole-file line-ending diff.
+- One trunk: work on the default branch. Do not leave `agent/*`, feature or WIP branches behind.
+  If a risky change needs isolation, use a short-lived branch or worktree, rebase it onto the
+  trunk, merge it and delete it before you finish.
+- Before pushing, `git fetch` and rebase onto the remote trunk. Never force-push the trunk.
+- Full rules: `mcp-central-docs/templates/agent_kit/AGENTS.md` and
+  `mcp-central-docs/standards/GIT_AND_GITHUB.md`.
